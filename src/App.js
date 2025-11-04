@@ -1,23 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import { Button, Card } from "react-bootstrap";
+import "./App.css";
+import Description from "./components/Description";
+import Name from "./components/Name";
+import Image from "./components/Image";
+import Price from "./components/Price";
+import BarreNav from "./components/BarreNav";
+import Footer from "./components/Footer";
+import parfum from "./images/lot-parfums.webp";
 
 function App() {
+  const firstName = "Talel"; //falsy: null, "", false, 0, undefind , NaN
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <BarreNav />
+      <Card style={{ width: "18rem", margin: "10% auto " }}>
+        <Image />
+        <Card.Body>
+          <Name />
+          <Description />
+          <Price />
+          <Button variant="secondary">Ajouter au panier</Button>
+        </Card.Body>
+      </Card>
+      {/* condition */}
+      {/* {firstName ? <h1>Bonjour {firstName}</h1> : <h2>Hello there!!!</h2>}
+      {firstName && <img src={parfum} alt="parfums" />} */}
+      {firstName ? (
+        <div>
+          <h1>Bonjour {firstName}</h1>
+          <img src={parfum} alt="parfums" />
+        </div>
+      ) : (
+        <h2>Hello there!!!</h2>
+      )}
+      <Footer />
     </div>
   );
 }
